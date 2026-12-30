@@ -9,10 +9,12 @@ services:
     command:
       - start
       - --insecure
-      - --join=cockroach-1:26257
-      - --listen-addr=cockroach:26257
-      - --http-addr=cockroach:8080
-      - --advertise-addr=cockroach:26257
+      # Compose names replicas <project>-cockroach-<n>; every node joins through the first one.
+      - --join=${COMPOSE_PROJECT_NAME}-cockroach-1:26257
+      # "cockroach" resolves to every replica, so listen on all interfaces and let each node
+      # advertise its own container hostname (the default).
+      - --listen-addr=:26257
+      - --http-addr=:8080
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=localhost:26257"]
@@ -28,27 +30,26 @@ services:
 
   init:
     image: "${COCKROACH_IMAGE}:${COCKROACH_TAG}"
-    depends_on:
-      - cockroach
+    # No depends_on: `run --rm init` would scale cockroach back to 1. The script waits for the node itself.
     entrypoint: ["/bin/bash", "/init/init-cockroach.sh"]
     volumes:
       - ./init:/init:ro
     environment:
-      - INIT_HOST=cockroach-1:26257
+      - INIT_HOST=${COMPOSE_PROJECT_NAME}-cockroach-1:26257
     restart: "no"
     networks:
       - cockroach_net
 
   proxy:
     # Security rationale: a single proxy keeps published ports limited while the nodes stay internal.
-    image: haproxy:2.9
+    image: haproxy:3.2
     depends_on:
       - cockroach
     volumes:
       - ./proxy/haproxy.scale.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
     ports:
-      - "${PROXY_SQL_PORT:-26257}:26257"
-      - "${PROXY_HTTP_PORT:-8080}:8080"
+      - "127.0.0.1:${PROXY_SQL_PORT:-26257}:26257"
+      - "127.0.0.1:${PROXY_HTTP_PORT:-8080}:8080"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "haproxy", "-c", "-f", "/usr/local/etc/haproxy/haproxy.cfg"]
@@ -68,4 +69,4 @@ networks:
 # 1. Render the scaled cluster with `docker compose -f docker-compose.scale.yml up -d --scale cockroach=3`.
 # 2. Use `docker compose exec cockroach /cockroach/cockroach node status --insecure --host=localhost:26257` to inspect.
 # 3. HAProxy exposes the SQL/Admin ports on `${PROXY_SQL_PORT}` and `${PROXY_HTTP_PORT}`; adjust env vars as needed.
-# 4. The proxy config references `cockroach_<n>` hostnames—keep its server list in sync with the `--scale` target or switch to dynamic discovery.
+# 4. The proxy discovers replicas through Docker DNS, up to the 5 server slots in proxy/haproxy.scale.cfg.

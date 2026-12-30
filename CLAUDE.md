@@ -194,7 +194,7 @@ mvn -Prelease-lock -DforceReleaseLock=true validate \
 | Variable          | Default                                          | Description                     |
 |-------------------|--------------------------------------------------|---------------------------------|
 | `COCKROACH_IMAGE` | `cockroachdb/cockroach`                          | Docker image name               |
-| `COCKROACH_TAG`   | `v25.4.3`                                        | CockroachDB version             |
+| `COCKROACH_TAG`   | `v25.4.24`                                        | CockroachDB version             |
 | `CLUSTER_NAME`    | `local-cockroach`                                | Logical cluster name            |
 | `JOIN_HOSTS`      | `cockroach1:26257,cockroach2:26257,...`           | Bootstrap join addresses        |
 | `SQL_PORT_1/2/3`  | `26257 / 26258 / 26259`                          | Host-mapped SQL ports           |

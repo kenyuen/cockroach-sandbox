@@ -14,7 +14,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: init
-          image: cockroachdb/cockroach:v25.4.3
+          image: cockroachdb/cockroach:v25.4.24
           imagePullPolicy: IfNotPresent
           command:
             - /cockroach-scripts/init-cockroach.sh
