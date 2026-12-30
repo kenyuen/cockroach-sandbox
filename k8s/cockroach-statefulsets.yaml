@@ -28,7 +28,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: cockroach
-          image: cockroachdb/cockroach:v25.4.3
+          image: cockroachdb/cockroach:v25.4.24
           imagePullPolicy: IfNotPresent
           command:
             - /cockroach-scripts/start-cockroach.sh
@@ -120,7 +120,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: cockroach
-          image: cockroachdb/cockroach:v25.4.3
+          image: cockroachdb/cockroach:v25.4.24
           imagePullPolicy: IfNotPresent
           command:
             - /cockroach-scripts/start-cockroach.sh

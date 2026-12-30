@@ -12,8 +12,8 @@ services:
       - --advertise-addr=cockroach:26257
     hostname: cockroach
     ports:
-      - "26257:26257"  # SQL port (host:container)
-      - "8080:8080"   # Admin UI
+      - "127.0.0.1:26257:26257"  # SQL port (host:container)
+      - "127.0.0.1:8080:8080"   # Admin UI
     volumes:
       - "cockroach-data-single:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}

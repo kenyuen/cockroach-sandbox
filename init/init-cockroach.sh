@@ -73,8 +73,20 @@ fi
 # Example: create a sample database/movr for local development. Comment out if not desired.
 ${COCKROACH_BIN} sql --insecure --host=${INIT_HOST} --execute "CREATE DATABASE IF NOT EXISTS movr;" || true
 
-# Create Schema
-${COCKROACH_BIN} sql --insecure --host=${INIT_HOST} --execute "CREATE SCHEMA IF NOT EXISTS demo.app;" || true
+# Create the app database and the table that seed/seed_customers.py inserts into.
+${COCKROACH_BIN} sql --insecure --host=${INIT_HOST} --execute "CREATE DATABASE IF NOT EXISTS app;"
+${COCKROACH_BIN} sql --insecure --host=${INIT_HOST} --database=app --execute "
+  CREATE SCHEMA IF NOT EXISTS customers;
+  CREATE TABLE IF NOT EXISTS customers.customer (
+    id UUID PRIMARY KEY,
+    region STRING NOT NULL,
+    first_name STRING NOT NULL,
+    last_name STRING NOT NULL,
+    email STRING NOT NULL,
+    phone STRING,
+    address STRING,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );"
 
 # Try to create user with a password. In --insecure mode, setting a password is not supported
 # so fallback to creating the user without a password when the first attempt fails.
@@ -89,6 +101,10 @@ fi
 
 # Grant privileges (may fail in some setups; ignore errors)
 ${COCKROACH_BIN} sql --insecure --host=${INIT_HOST} --execute "GRANT ALL ON DATABASE movr TO demo;" || true
+${COCKROACH_BIN} sql --insecure --host=${INIT_HOST} --database=app --execute "
+  GRANT ALL ON DATABASE app TO demo;
+  GRANT ALL ON SCHEMA customers TO demo;
+  GRANT ALL ON TABLE customers.customer TO demo;"
 
 echo "Init script completed."
 
