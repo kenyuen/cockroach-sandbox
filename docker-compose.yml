@@ -18,8 +18,11 @@ services:
       - --advertise-addr=cockroach1:26257
       - --locality=region=east,datacenter=dc1
     hostname: cockroach1
+    ports:
+      - "127.0.0.1:${SQL_PORT_1:-26261}:26257"
+      - "127.0.0.1:${HTTP_PORT_1:-8091}:8080"
     volumes:
-      - "/cockroach/cockroach-data"
+      - "cockroach-data-1:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=cockroach1:26257"]
@@ -43,8 +46,11 @@ services:
       - --advertise-addr=cockroach2:26257
       - --locality=region=east,datacenter=dc2
     hostname: cockroach2
+    ports:
+      - "127.0.0.1:${SQL_PORT_2:-26262}:26257"
+      - "127.0.0.1:${HTTP_PORT_2:-8092}:8080"
     volumes:
-      - "/cockroach/cockroach-data"
+      - "cockroach-data-2:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=cockroach2:26257"]
@@ -68,8 +74,11 @@ services:
       - --advertise-addr=cockroach3:26257
       - --locality=region=east,datacenter=dc3
     hostname: cockroach3
+    ports:
+      - "127.0.0.1:${SQL_PORT_3:-26263}:26257"
+      - "127.0.0.1:${HTTP_PORT_3:-8093}:8080"
     volumes:
-      - "/cockroach/cockroach-data"
+      - "cockroach-data-3:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=cockroach3:26257"]
@@ -93,8 +102,11 @@ services:
       - --advertise-addr=cockroach4:26257
       - --locality=region=west,datacenter=dc4
     hostname: cockroach4
+    ports:
+      - "127.0.0.1:${SQL_PORT_4:-26264}:26257"
+      - "127.0.0.1:${HTTP_PORT_4:-8094}:8080"
     volumes:
-      - "/cockroach/cockroach-data"
+      - "cockroach-data-4:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=cockroach4:26257"]
@@ -118,8 +130,11 @@ services:
       - --advertise-addr=cockroach5:26257
       - --locality=region=west,datacenter=dc5
     hostname: cockroach5
+    ports:
+      - "127.0.0.1:${SQL_PORT_5:-26265}:26257"
+      - "127.0.0.1:${HTTP_PORT_5:-8095}:8080"
     volumes:
-      - "/cockroach/cockroach-data"
+      - "cockroach-data-5:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=cockroach5:26257"]
@@ -143,8 +158,11 @@ services:
       - --advertise-addr=cockroach6:26257
       - --locality=region=west,datacenter=dc6
     hostname: cockroach6
+    ports:
+      - "127.0.0.1:${SQL_PORT_6:-26266}:26257"
+      - "127.0.0.1:${HTTP_PORT_6:-8096}:8080"
     volumes:
-      - "/cockroach/cockroach-data"
+      - "cockroach-data-6:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
     healthcheck:
       test: ["CMD", "/cockroach/cockroach", "node", "status", "--insecure", "--host=cockroach6:26257"]

@@ -21,6 +21,8 @@ spec:
           env:
             - name: INIT_HOST
               value: cockroach-east-0.cockroach-east:26257
+            - name: CLUSTER_NAME
+              value: local-cockroach
           volumeMounts:
             - name: cockroach-scripts
               mountPath: /cockroach-scripts

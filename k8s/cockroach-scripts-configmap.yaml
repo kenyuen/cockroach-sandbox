@@ -82,6 +82,7 @@ data:
     set -euo pipefail
 
     INIT_HOST=${INIT_HOST:-cockroach-east-0.cockroach-east:26257}
+    CLUSTER_NAME=${CLUSTER_NAME:-local-cockroach}
     RETRIES=${RETRIES:-30}
     SLEEP=${SLEEP:-2}
     COCKROACH_BIN=${COCKROACH_BIN:-/cockroach/cockroach}
@@ -126,7 +127,8 @@ data:
     done
 
     set +e
-    ${COCKROACH_BIN} init --insecure --host=${INIT_HOST}
+    # Must match the --cluster-name the nodes start with, or they reject the request.
+    ${COCKROACH_BIN} init --insecure --host=${INIT_HOST} --cluster-name=${CLUSTER_NAME}
     RC=$?
     set -e
     if [[ ${RC} -eq 0 ]]; then
