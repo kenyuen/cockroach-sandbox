@@ -12,8 +12,8 @@ services:
       - --advertise-addr=cockroach:26257
     hostname: cockroach
     ports:
-      - "127.0.0.1:26257:26257"  # SQL port (host:container)
-      - "127.0.0.1:8080:8080"   # Admin UI
+      - "127.0.0.1:${PROXY_SQL_PORT:-26257}:26257"  # SQL port (host:container)
+      - "127.0.0.1:${PROXY_HTTP_PORT:-8080}:8080"   # Admin UI
     volumes:
       - "cockroach-data-single:/cockroach/cockroach-data"
     restart: ${RESTART_POLICY:-"no"}
@@ -53,5 +53,5 @@ networks:
 # - This single-node compose is intended for local development and testing only.
 # - TODO: switch to --certs-dir and mount certs/ for secure mode; do not use --insecure in production.
 # - TODO: consider running the cockroach process as a non-root user and set appropriate file permissions on volumes.
-# - Use an .env (or pass --env-file) to override COCKROACH_IMAGE, COCKROACH_TAG, SQL_PORT_1, HTTP_PORT_1, and RESTART_POLICY.
+# - Use an .env (or pass --env-file) to override COCKROACH_IMAGE, COCKROACH_TAG, PROXY_SQL_PORT, PROXY_HTTP_PORT, and RESTART_POLICY.
 # - To run the stack: `docker compose -f docker-compose.single-node.yml up -d` (see README for more details).
