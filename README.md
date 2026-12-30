@@ -111,6 +111,8 @@ Recommended — Maven-based Liquibase (run with mvn)
 
 If you prefer to run Liquibase directly with Maven (no Docker image), you can invoke the Liquibase Maven plugin directly from the command line. These examples use a pinned plugin version for reproducibility.
 
+These Maven commands require JDK 25 or newer.
+
 Notes:
 - Run from the repository root so the relative path to `liquibase/changelog-master.xml` resolves.
 - On macOS, when connecting from a local process to services started by Docker Desktop that bind to localhost, use `host.docker.internal` as the host in the JDBC URL. If you run Maven inside the compose network (for example via an additional service), use the Cockroach service name (for example `cockroach1:26257`).

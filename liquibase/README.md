@@ -2,6 +2,8 @@
 
 This directory contains a minimal Maven wrapper project that runs Liquibase against the CockroachDB playground. It pins the Liquibase plugin and PostgreSQL JDBC driver in `pom.xml` so everyone executes the same versions.
 
+Liquibase Maven commands require JDK 25 or newer.
+
 ## Quick start (from repo root)
 1. Copy the sample env file (first run only):
 ```bash
