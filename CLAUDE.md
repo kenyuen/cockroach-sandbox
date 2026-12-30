@@ -102,6 +102,8 @@ python3 seed/seed_customers.py -n 100 --region us-east > seed.sql
 
 ### Apply Liquibase Schema Migrations
 
+The Liquibase Maven commands require JDK 25 or newer.
+
 First run (as `root`):
 ```bash
 mvn org.liquibase:liquibase-maven-plugin:4.23.1:update \
